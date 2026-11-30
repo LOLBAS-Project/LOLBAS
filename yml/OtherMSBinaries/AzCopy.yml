@@ -1,0 +1,26 @@
+---
+Name: AzCopy.exe
+Description: Microsoft command-line utility that copies data to and from Azure Blob, File, and Data Lake storage. On Windows, AzCopy v10 ships as a portable binary with no default install path.
+Author: Jose Enrique Hernandez
+Created: 2026-11-30
+Commands:
+  - Command: azcopy copy "C:\data\*" "https://<account>.blob.core.windows.net/<container>?<SAS>" --recursive
+    Description: Recursively copies local files to an Azure Blob container, authenticating with a Shared Access Signature token appended to the destination URL.
+    Usecase: Exfiltrate files from a file server to an attacker-controlled Azure Blob container using a long-lived SAS URL, as documented by CloudSEK in a Rhysida affiliate operation.
+    Category: Upload
+    Privileges: User
+    MitreID: T1567.002
+    OperatingSystem: Windows 10, Windows 11
+Full_Path:
+  - Path: no default
+Detection:
+  - IOC: Process creation of azcopy.exe with a copy or sync command and a blob.core.windows.net URL
+  - IOC: Outbound connections from azcopy.exe to Azure Blob Storage accounts the organisation does not own
+  - Elastic: https://github.com/elastic/detection-rules/blob/0475804db02a36aa0cc9331765424469bac35655/rules/windows/exfiltration_azcopy_storageexplorer.toml
+  - Splunk: https://github.com/splunk/security_content/blob/1e79d97be1132bb8a65a22efb0d0f3a94a25057c/detections/endpoint/windows_azure_storage_utility_execution_via_cli.yml
+Resources:
+  - Link: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  - Link: https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10
+  - Link: https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-blobs-upload
+Acknowledgement:
+  - Person: CloudSEK TRIAD
