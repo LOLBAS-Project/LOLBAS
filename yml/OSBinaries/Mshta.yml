@@ -86,7 +86,6 @@ Detection:
   - IOC: DotNet CLR libraries loaded into mshta.exe
   - IOC: DotNet CLR Usage Log - mshta.exe.log
   - IOC: mshta.exe loading a DLL from outside C:\Windows\System32 or C:\Windows\SysWOW64
-  - IOC: Write to the InProcServer32 default value under HKCU\Software\Classes\CLSID resolving outside System32
 Resources:
   - Link: https://evi1cg.me/archives/AppLocker_Bypass_Techniques.html#menu_index_4
   - Link: https://github.com/redcanaryco/atomic-red-team/blob/master/Windows/Payloads/mshta.sct
@@ -101,4 +100,3 @@ Acknowledgement:
   - Person: Nir Chako (Pentera)
     Handle: '@C_h4ck_0'
   - Person: Gabriel Haab
-    Handle: ''
