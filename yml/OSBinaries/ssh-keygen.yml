@@ -1,7 +1,7 @@
 ---
 Name: ssh-keygen.exe
 Description: Key-generation utility of OpenSSH for Windows (C:\Windows\System32\OpenSSH\ssh-keygen.exe), preinstalled by default on Windows 11 and Microsoft-signed. The -D option is meant to point at a vendor PKCS#11 smartcard/HSM DLL, but it will load any DLL given on the command line via LoadLibrary, and the DLL's DllMain runs before ssh-keygen tries to resolve the expected export, so an unsigned DLL still gets its payload executed before ssh-keygen exits with an error.
-Author: Nguyen Khanh Son
+Author: Nguyen Khanh Son, Elena Ferrari, Carminati Barbara
 Created: 2026-11-27
 Commands:
   - Command: ssh-keygen -D "C:\Users\Public\evil.dll"
@@ -33,6 +33,3 @@ Detection:
 Resources:
   - Link: https://man.openbsd.org/ssh-keygen.1
   - Link: https://github.com/PowerShell/Win32-OpenSSH
-Acknowledgement:
-  - Person: Elena Ferrari
-  - Person: Carminati Barbara
