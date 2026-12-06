@@ -19,7 +19,7 @@ Code_Sample:
   - Code: https://github.com/r0nd-0/lolbas-findings/blob/main/vcxprojreader/POC/MessageBox.csproj
 Detection:
   - IOC: VcxprojReader.exe with an interactive or non-Visual-Studio parent.
-  - IOC: VcxprojReader.exe reading MSBuild XML outside normal solution/build trees, or spawning a child / making network connections.  
+  - IOC: VcxprojReader.exe reading MSBuild XML outside normal solution/build trees, or spawning a child / making network connections.
 Resources:
   - Link: https://github.com/r0nd-0/lolbas-findings/tree/main/vcxprojreader
 Acknowledgement:
