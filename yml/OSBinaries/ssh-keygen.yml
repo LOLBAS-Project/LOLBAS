@@ -4,7 +4,7 @@ Description: 'Key-generation utility of OpenSSH for Windows (C:\Windows\System32
 Author: Nguyen Khanh Son, Elena Ferrari, Carminati Barbara
 Created: 2026-11-27
 Commands:
-  - Command: copy evil.dll "C:\Users\Public\evil.dll" && ssh-keygen -D "C:\Users\Public\evil.dll"
+  - Command:  ssh-keygen -D "C:\Users\Public\evil.dll"
     Description: Stage an attacker-controlled DLL (x64) in a user-writable location such as C:\Users\Public, then point the PKCS#11 provider argument of ssh-keygen at it. ssh-keygen (Microsoft-signed) loads the DLL into its own process and the DLL DllMain executes immediately, before ssh-keygen looks up the C_GetFunctionList export; the process then fails with "dlsym(C_GetFunctionList) failed" and exit code 255, which does not prevent the payload from having run. The two steps can also be run separately; only the ssh-keygen -D invocation is the trigger.
     Usecase: Execute arbitrary code inside a Microsoft-signed, whitelisted process (application whitelisting bypass), e.g. run a payload staged as a DLL in C:\Users\Public or %TEMP% without dropping an unsigned executable or hijacking any search order.
     Category: Execute
