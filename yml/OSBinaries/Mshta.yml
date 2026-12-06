@@ -56,10 +56,9 @@ Commands:
     Category: Execute
     Privileges: User
     MitreID: T1218.005
-    OperatingSystem: Windows 11 24H2, Windows 11 25H2
+    OperatingSystem: Windows 10, Windows 11
     Tags:
-      - Execute: DLL Side-Load
-      - Sideload: InProcServer32 Registry Redirect
+      - Execute: DLL
 Full_Path:
   - Path: C:\Windows\System32\mshta.exe
   - Path: C:\Windows\SysWOW64\mshta.exe
