@@ -5,7 +5,7 @@ Author: 6en6ar
 Created: 2026-10-08
 Commands:
   - Command: wabmig.exe
-    Description: Change HKLM\Software\Microsoft\WAB\DLLPath and execute DLL of choice, rename it to wab32.dll
+    Description: Change `HKLM\Software\Microsoft\WAB\DLLPath` and execute DLL of choice, rename it to wab32res.dll. Alternatively, you can also rename it to wab32.dll and add wab32res.dll to the same directory where the wab32.dll is. This way it executes twice
     Usecase: Execute dll file. Bypass defensive counter measures
     Category: Execute
     Privileges: Administrator
