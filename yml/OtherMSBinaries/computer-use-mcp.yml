@@ -1,0 +1,25 @@
+---
+Name: computer-use-mcp.exe
+Description: Desktop automation MCP server that ships with the Microsoft Copilot app, in its `undocked_copilot` folder next to `Undocked.PowerShell.Worker.exe`. It is not part of Windows - it arrives with the Copilot app from the Microsoft Store, and was tested on app build 160.0.4443.21 with component version 160.0.3. It speaks plain JSON-RPC over stdin and stdout, one message per line, and takes no command line arguments. It declares eleven tools - get_window_state, list_apps, click, set_value, patch_text, type_text, press_key, scroll, perform_secondary_action, drag and start_app. Every tool that reads or drives a window is refused for an application the user has not approved, and the server itself says it cannot show that approval prompt, but list_apps is answered with no approval at all. start_app is gated the same way, and start_app on an executable path is rejected outright as a forbidden app, so there is no execution path here.
+Author: Noam Pomerantz
+Created: 2026-12-17
+Commands:
+  - Command: |-
+      '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_apps","arguments":{}}}' | & "C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\computer-use-mcp.exe"
+    Description: Sends a single JSON-RPC line asking for list_apps and reads the answer from stdout. No initialize handshake and no initialized notification are needed, the server answers the first call it is given, and stdin must be closed after that line, which the pipeline does. Verified - the answer is one JSON object per open window inside the MCP text block, each with the application identity, its display name, the window handle, the window title and whether it is running, for example `{"app":"Microsoft.WindowsNotepad_8wekyb3d8bbwe!App","name":"Notepad","window":459522,"title":"readme.txt - Notepad","running":true}`, and a `process:` path in place of the package identity for unpackaged applications. No approval was asked for or needed. The same call with get_window_state or type_text, using the app and window values from this reply, is answered with `"actionStatus":"consent_required"`, so this is enumeration only.
+    Usecase: Enumerate the open windows of the session - package identity, window handle and window title - from a Microsoft signed binary, with no approval, and without reading the process list, the registry or the uninstall keys.
+    Category: Reconnaissance
+    Privileges: User
+    MitreID: T1010
+    OperatingSystem: Windows 10, Windows 11
+Full_Path:
+  - Path: C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\computer-use-mcp.exe
+Detection:
+  - IOC: computer-use-mcp.exe running while no Copilot app process is present
+  - IOC: computer-use-mcp.exe whose parent process is not copilotapp.exe or copilotapphost.exe
+  - IOC: computer-use-mcp.exe started with a redirected stdin or stdout handle
+Resources:
+  - Link: https://modelcontextprotocol.io/specification/2024-11-05
+Acknowledgement:
+  - Person: Noam Pomerantz
+    Handle: '@pumi96'
