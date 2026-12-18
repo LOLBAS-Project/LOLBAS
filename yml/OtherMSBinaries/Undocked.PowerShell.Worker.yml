@@ -11,7 +11,7 @@ Commands:
     Category: Execute
     Privileges: User
     MitreID: T1059.001
-    OperatingSystem: Windows 10, Windows 11
+    OperatingSystem: Windows 10, Windows 11 with the Microsoft Copilot app installed
     Tags:
       - Execute: PowerShell
 Full_Path:
@@ -22,7 +22,7 @@ Detection:
   - IOC: Undocked.PowerShell.Worker.exe started with a redirected stdin or stdout handle
   - IOC: Undocked.PowerShell.Worker.exe running while no Copilot app process is present
 Resources:
-  - Link: https://learn.microsoft.com/en-us/powershell/scripting/developer/hosting/writing-a-windows-powershell-host-application
+  - Link: https://learn.microsoft.com/en-us/powershell/scripting/developer/hosting/windows-powershell-host-quickstart
 Acknowledgement:
   - Person: Noam Pomerantz
     Handle: '@pumi96'

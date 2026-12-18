@@ -11,7 +11,7 @@ Commands:
     Category: Reconnaissance
     Privileges: User
     MitreID: T1010
-    OperatingSystem: Windows 10, Windows 11
+    OperatingSystem: Windows 10, Windows 11 with the Microsoft Copilot app installed
 Full_Path:
   - Path: C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\computer-use-mcp.exe
 Detection:
