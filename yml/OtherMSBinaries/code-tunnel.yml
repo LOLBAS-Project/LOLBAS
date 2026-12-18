@@ -1,0 +1,34 @@
+---
+Name: code-tunnel.exe
+Description: Visual Studio Code CLI Standalone, installed with Visual Studio Code itself and present in current installations as `bin\code-tunnel.exe`, both for the system installer and the per-user one. Its documented job is to manage Visual Studio Code installations, extensions and tunnels. It delegates every editor command to the installation directory it has been configured to use, accepts that directory without validating it, and installs a local extension file without checking its signature, so it will run unsigned code from an arbitrary path and keep running it on later invocations. Tested on Windows 11 with Visual Studio Code 1.139.1.
+Author: Noam Pomerantz
+Created: 2026-12-17
+Commands:
+  - Command: code-tunnel.exe version use stable --install-dir C:\test && code-tunnel.exe ext list
+    Description: The CLI delegates editor commands to the installation it is configured to use, and --install-dir makes it accept any directory. The directory only has to contain bin\code.cmd - no other file is needed, and the script is not signed or validated. The choice is written to %USERPROFILE%\.vscode\cli\versions.json as the path of that script, so it survives and every later editor-delegating invocation of the CLI runs it again. Any argument that is passed through to the editor triggers it, for example a file path to open, ext list or ext install. Verified - a bin\code.cmd placed in a temporary directory was executed by the signed binary, received the forwarded arguments (--list-extensions in that run, and a file path in another) and wrote a file to disk.
+    Usecase: Run an arbitrary script through a Microsoft signed binary, and have later legitimate uses of the same binary keep running it.
+    Category: Execute
+    Privileges: User
+    MitreID: T1127
+    OperatingSystem: Windows 10, Windows 11 with Visual Studio Code installed
+  - Command: code-tunnel.exe ext --extensions-dir C:\test\ext --user-data-dir C:\test\user install C:\test\payload.vsix
+    Description: Installs a Visual Studio Code extension from a local .vsix file. The file is not signed and is not validated, and no prompt is shown. Verified - a hand built unsigned .vsix holding a package.json and an extension.js was installed, reported as successfully installed, listed afterwards by ext list, and its code ran when the editor was next started, writing a file to disk. One prerequisite matters for reproducing it - in a fresh profile the first launch is in Restricted Mode, where third party extensions are not loaded, and the extension ran once workspace trust was off, which writing "security.workspace.trust.enabled" as false into User\settings.json in the user data directory is enough to do; in a profile whose folders the user has already trusted no such step is needed. The extension stays installed, so it runs again on every later launch.
+    Usecase: Run unsigned code from a local file through a Microsoft signed binary, and keep running it on every later start of the editor.
+    Category: Execute
+    Privileges: User
+    MitreID: T1127
+    OperatingSystem: Windows 10, Windows 11 with Visual Studio Code installed
+Full_Path:
+  - Path: C:\Program Files\Microsoft VS Code\bin\code-tunnel.exe
+  - Path: C:\Users\<username>\AppData\Local\Programs\Microsoft VS Code\bin\code-tunnel.exe
+Detection:
+  - IOC: code-tunnel.exe run with version use together with --install-dir
+  - IOC: code-tunnel.exe ext install given a .vsix path instead of a publisher.name identifier
+  - IOC: a path in %USERPROFILE%\.vscode\cli\versions.json that is not under a real Visual Studio Code installation directory
+  - IOC: code-tunnel.exe with a cmd.exe or script child process outside the Visual Studio Code installation directory
+  - IOC: an extension directory under a user data directory that no Visual Studio Code profile of the user points at
+Resources:
+  - Link: https://code.visualstudio.com/docs/configure/extensions/extension-marketplace
+Acknowledgement:
+  - Person: Noam Pomerantz
+    Handle: '@pumi96'
