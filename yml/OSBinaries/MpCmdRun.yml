@@ -48,7 +48,7 @@ Detection:
   - IOC: Monitor for the creation of %USERPROFILE%\AppData\Local\Temp\MpCmdRun.log
   - IOC: User Agent is "MpCommunication"
   - IOC: MpCmdRun.exe spawned with -DeviceControl -TestPolicyXml arguments where the target file is not an XML policy file.
-  - IOC: %TEMP%\MpCmdRun.log containing non-XML content such as PEM keys, JSON, or plaintext credentials.
+  - IOC: '%TEMP%\MpCmdRun.log containing non-XML content such as PEM keys, JSON, or plaintext credentials.'
 Resources:
   - Link: https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/command-line-arguments-microsoft-defender-antivirus
   - Link: https://twitter.com/mohammadaskar2/status/1301263551638761477
