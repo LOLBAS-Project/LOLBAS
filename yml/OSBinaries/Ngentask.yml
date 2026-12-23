@@ -4,7 +4,7 @@ Description: Microsoft .NET Framework Native Image Generator task host (Microsof
 Author: an0nud4y
 Created: 2026-12-23
 Commands:
-  - Command: ngentask.exe /RuntimeWide /Critical /CriticalTaskTimeLimit:0 /NGen:C:\path\to\payload.exe
+  - Command: ngentask.exe /RuntimeWide /Critical /CriticalTaskTimeLimit:0 /NGen:{PATH_ABSOLUTE:.exe}
     Description: The undocumented `/NGen:` argument overrides the default `<framework directory>\ngen.exe` path and launches the supplied executable path as a child process with the fixed arguments `ExecuteQueuedItems 2 /LegacyServiceBehavior` (optionally `/Silent`). `/Critical` is only accepted with `/RuntimeWide`, and `/CriticalTaskTimeLimit:0` makes the task exit shortly after the child completes. The `/NGen:` value is taken literally and should not contain spaces.
     Usecase: Execute an arbitrary executable via a trusted Microsoft-signed .NET Framework binary.
     Category: Execute
