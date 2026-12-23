@@ -25,10 +25,10 @@ Commands:
     Privileges: User
     MitreID: T1564.004
     OperatingSystem: Windows 10
-  - Command: MpCmdRun.exe -DeviceControl -TestPolicyXml {PATH_TO_FILE} -Rules
-    Description: Reads any user-accessible file and dumps its full contents to %TEMP%\MpCmdRun.log (UTF-16LE). The file is passed to an internal XML parser which fails for non-XML input, but the raw file content is written to the log before the error.
+  - Command: MpCmdRun.exe -DeviceControl -TestPolicyXml {PATH_ABSOLUTE} -Rules
+    Description: Reads any user-accessible file and dumps its full contents to `%TEMP%\MpCmdRun.log` (UTF-16LE). The file is passed to an internal XML parser which fails for non-XML input, but the raw file content is written to the log before the error.
     Usecase: Read sensitive files such as SSH private keys, browser DPAPI encrypted keys (Chrome/Edge Local State), SSH configs, Wi-Fi profile XMLs, PowerShell history, and other credential material through a Microsoft-signed binary. File access is attributed to MpCmdRun.exe in EDR and Sysmon telemetry.
-    Category: Credentials
+    Category: Copy
     Privileges: User
     MitreID: T1552.001
     OperatingSystem: Windows 10, Windows 11
