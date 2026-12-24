@@ -22,8 +22,8 @@ Commands:
     OperatingSystem: Windows 10, Windows 11
     Tags:
       - Execute: CMD
-  - Command: sftp.exe -S "{CMD}" localhost
-    Description: Spawns the specified command from sftp.exe via the `-S` transport-program option, even if no SSH server is running on the target. Mirrors the existing scp.exe `-S` entry.
+  - Command: sftp.exe -S "C:\Windows\System32\cmd.exe /c {CMD}" localhost
+    Description: Executes a command via the `-S` transport-program option. sftp.exe spawns the specified program directly (not through ssh.exe) using CreateProcessW, which does not search PATH, so an absolute path is required. The child process hangs directly off sftp.exe without an intermediate ssh.exe.
     Usecase: Proxy execution of specified command, can be used as a defensive evasion.
     Category: Execute
     Privileges: User
@@ -45,8 +45,9 @@ Full_Path:
 Detection:
   - IOC: sftp.exe executions with ProxyCommand on the command line
   - IOC: sftp.exe spawning ssh.exe with ProxyCommand on the command line
-  - IOC: sftp.exe process creation containing KnownHostsCommand or -S in command line arguments (note that options loaded from an SSH config file via -F or the default %USERPROFILE%\.ssh\config do not appear on the sftp.exe command line).
-  - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication.
+  - IOC: sftp.exe process creation containing KnownHostsCommand in command line arguments (note that options loaded from an SSH config file via -F or the default %USERPROFILE%\.ssh\config do not appear on the sftp.exe command line).
+  - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication (KnownHostsCommand vector).
+  - IOC: sftp.exe process creation containing -S in command line arguments. Unlike other techniques, -S spawns the child process directly from sftp.exe without an intermediate ssh.exe.
   - Sigma: https://github.com/SigmaHQ/sigma/pull/5414/files
 Resources:
   - Link: https://news.sophos.com/en-us/2025/05/09/lumma-stealer-coming-and-going/

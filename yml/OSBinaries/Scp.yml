@@ -32,8 +32,8 @@ Commands:
     Tags:
       - Execute: DLL
       - Execute: Remote
-  - Command: scp.exe -o "StrictHostKeyChecking=no" -o "KnownHostsCommand=C:\Windows\System32\cmd.exe /c {CMD}" . win@github.com:.
-    Description: Executes a local command through the `KnownHostsCommand` option. scp.exe forwards `-o` options to its child `ssh.exe` process, which invokes KnownHostsCommand to retrieve host keys during key exchange prior to user authentication. Does not require `PermitLocalCommand` and executes before authentication completes.
+  - Command: scp.exe -o "StrictHostKeyChecking=no" -o "KnownHostsCommand=C:\\Windows\\System32\\cmd.exe /c {CMD}" . win@github.com:.
+    Description: Executes a local command through the `KnownHostsCommand` option. scp.exe forwards `-o` options to its child `ssh.exe` process, which invokes KnownHostsCommand to retrieve host keys during key exchange prior to user authentication. Does not require `PermitLocalCommand` and executes before authentication completes. Note that scp.exe converts single backslashes to forward slashes when passing `-o` values to ssh.exe, so paths in KnownHostsCommand must use double backslashes (`\\`).
     Usecase: Performs execution of specified command, can be used for defense evasion.
     Category: Execute
     Privileges: User
