@@ -22,11 +22,31 @@ Commands:
     OperatingSystem: Windows 10, Windows 11
     Tags:
       - Execute: CMD
+  - Command: sftp.exe -S "{CMD}" localhost
+    Description: Spawns the specified command from sftp.exe via the `-S` transport-program option, even if no SSH server is running on the target. Mirrors the existing scp.exe `-S` entry.
+    Usecase: Proxy execution of specified command, can be used as a defensive evasion.
+    Category: Execute
+    Privileges: User
+    MitreID: T1202
+    OperatingSystem: Windows 10, Windows 11
+    Tags:
+      - Execute: CMD
+  - Command: sftp.exe -o "StrictHostKeyChecking=no" -o "KnownHostsCommand=C:\Windows\System32\cmd.exe /c {CMD}" win@github.com
+    Description: Executes a local command through the `KnownHostsCommand` option. sftp.exe forwards `-o` options to its child `ssh.exe` process, which invokes KnownHostsCommand to retrieve host keys during key exchange prior to user authentication. Does not require `PermitLocalCommand` and executes before authentication completes.
+    Usecase: Performs execution of specified command, can be used for defense evasion.
+    Category: Execute
+    Privileges: User
+    MitreID: T1202
+    OperatingSystem: Windows 10, Windows 11, Windows Server 2019, Windows Server 2022
+    Tags:
+      - Execute: CMD
 Full_Path:
   - Path: C:\Windows\System32\OpenSSH\sftp.exe
 Detection:
   - IOC: sftp.exe executions with ProxyCommand on the command line
   - IOC: sftp.exe spawning ssh.exe with ProxyCommand on the command line
+  - IOC: sftp.exe process creation containing KnownHostsCommand or -S in command line arguments (note that options loaded from an SSH config file via -F or the default %USERPROFILE%\.ssh\config do not appear on the sftp.exe command line).
+  - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication.
   - Sigma: https://github.com/SigmaHQ/sigma/pull/5414/files
 Resources:
   - Link: https://news.sophos.com/en-us/2025/05/09/lumma-stealer-coming-and-going/
@@ -35,3 +55,5 @@ Acknowledgement:
     Handle: '@_swachchhanda_'
   - Person: 'Nir Chako (Pentera)'
     Handle: '@C_h4ck_0'
+  - Person: Yared Henriquez
+    Handle: '@DevCop95'
