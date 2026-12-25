@@ -5,7 +5,7 @@ Author: Nguyen Khanh Son, Elena Ferrari, Carminati Barbara
 Created: 2026-12-24
 Commands:
   - Command: signtool sign /fd SHA256 /dlib "{PATH:.dll}" /dmdf "{PATH}" "{PATH}"
-    Description: Loads the DLL at the given path into the `signtool` process via the `/dlib` signing-policy option. `DllMain` executes immediately on load, before any signing-policy validation. The `/dmdf` argument accepts any file, and the trailing target filename only has to be present - it need not exist or be a valid PE; omitting the target makes `signtool` exit with `Missing filename` before the DLL is loaded. Requires the Windows SDK.
+    Description: Loads an arbitrary DLL into the Microsoft-signed `signtool` process via `/dlib`. The DLL's `DllMain` runs on load, before any signature check, giving code execution inside a trusted process. The `/dmdf` file and the target argument are arbitrary. Requires the Windows SDK.
     Usecase: Execute arbitrary code inside a Microsoft-signed process (application whitelisting bypass).
     Category: Execute
     Privileges: User
