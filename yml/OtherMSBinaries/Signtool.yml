@@ -14,7 +14,7 @@ Commands:
     Tags:
       - Execute: DLL
 Full_Path:
-  - Path: C:\Program Files (x86)\Windows Kits\10\bin\{SDK_VERSION}\x64\signtool.exe
+  - Path: C:\Program Files (x86)\Windows Kits\10\bin\<version>\x64\signtool.exe
 Code_Sample:
   - Code: |
       #include <windows.h>
