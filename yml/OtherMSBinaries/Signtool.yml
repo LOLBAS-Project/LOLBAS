@@ -31,3 +31,4 @@ Detection:
   - IOC: Unsigned DLL image loaded into signtool.exe from a user-writable path (Sysmon Event ID 7).
 Resources:
   - Link: https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool
+  - Link: https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads
