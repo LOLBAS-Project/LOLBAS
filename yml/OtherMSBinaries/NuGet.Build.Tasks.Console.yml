@@ -1,0 +1,27 @@
+---
+Name: NuGet.Build.Tasks.Console.exe
+Description: Microsoft NuGet static-graph restore console used to evaluate project dependency graphs during restore; included with Visual Studio.
+Author: 'Cory Rondorf (@r0nd-0)'
+Created: 2026-10-27
+Commands:
+  - Command: NuGet.Build.Tasks.Console.exe "RestoreRecursive=false" "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe" "{PATH_ABSOLUTE:.csproj}" "TargetFramework=net472"
+    Description: The caller-controlled project defines `_CollectRestoreInputs`, or attaches a target with `BeforeTargets="_CollectRestoreInputs"`, and uses` RoslynCodeTaskFactory` or `CodeTaskFactory` to compile and execute inline C# inside `NuGet.Build.Tasks.Console.exe`.
+    Usecase: Execute arbitrary C# via a Microsoft-signed binary.
+    Category: Execute
+    Privileges: User
+    MitreID: T1127
+    OperatingSystem: Windows 10, Windows 11
+    Tags:
+      - Execute: CSharp
+Full_Path:
+  - Path: C:\Program Files\Microsoft Visual Studio\<version>\Community\Common7\IDE\CommonExtensions\Microsoft\NuGet\NuGet.Build.Tasks.Console.exe
+Code_Sample:
+  - Code: https://github.com/r0nd-0/lolbas-findings/blob/main/nuget-build-tasks-console/POC/MessageBox.csproj
+Detection:
+  - IOC: NuGet.Build.Tasks.Console.exe launched by an unusual parent process.
+  - IOC: Entry-project (3rd argument) or global-properties (4th argument) path under a user-writable/download directory.
+  - IOC: Project content containing RoslynCodeTaskFactory, CodeTaskFactory, UsingTask, Exec, _CollectRestoreInputs, or _IsProjectRestoreSupported.
+Resources:
+  - Link: https://github.com/r0nd-0/lolbas-findings/tree/main/nuget-build-tasks-console
+Acknowledgement:
+  - Person: Cory Rondorf
