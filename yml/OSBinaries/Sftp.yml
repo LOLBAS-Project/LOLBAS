@@ -23,7 +23,7 @@ Commands:
     Tags:
       - Execute: CMD
   - Command: sftp.exe -S "C:\Windows\System32\cmd.exe /c {CMD}" localhost
-    Description: Executes a command via the `-S` transport-program option. sftp.exe spawns the specified program directly (not through ssh.exe) using CreateProcessW, which does not search PATH, so an absolute path is required. The child process hangs directly off sftp.exe without an intermediate ssh.exe.
+    Description: Executes a command via the `-S` transport-program option. `sftp.exe` spawns the specified program directly (not through `ssh.exe`) using `CreateProcessW`, which does not search `%PATH%`, so an absolute path is required.
     Usecase: Proxy execution of specified command, can be used as a defensive evasion.
     Category: Execute
     Privileges: User
@@ -47,7 +47,7 @@ Detection:
   - IOC: sftp.exe spawning ssh.exe with ProxyCommand on the command line
   - IOC: sftp.exe process creation containing KnownHostsCommand in command line arguments (note that options loaded from an SSH config file via -F or the default %USERPROFILE%\.ssh\config do not appear on the sftp.exe command line).
   - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication (KnownHostsCommand vector).
-  - IOC: sftp.exe process creation containing -S in command line arguments. Unlike other techniques, -S spawns the child process directly from sftp.exe without an intermediate ssh.exe.
+  - IOC: sftp.exe process creation containing -S in command line arguments
   - Sigma: https://github.com/SigmaHQ/sigma/pull/5414/files
 Resources:
   - Link: https://news.sophos.com/en-us/2025/05/09/lumma-stealer-coming-and-going/
