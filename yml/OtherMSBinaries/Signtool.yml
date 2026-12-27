@@ -6,7 +6,7 @@ Created: 2026-12-24
 Commands:
   - Command: signtool sign /fd SHA256 /dlib "{PATH:.dll}" /dmdf "{PATH}" "{PATH}"
     Description: Loads an arbitrary DLL into the Microsoft-signed `signtool` process via `/dlib`. The `/dmdf` file and the target argument are arbitrary.
-    Usecase: Execute arbitrary code inside a Microsoft-signed process (application whitelisting bypass).
+    Usecase: Performs execution of unsigned DLL.
     Category: Execute
     Privileges: User
     MitreID: T1127
