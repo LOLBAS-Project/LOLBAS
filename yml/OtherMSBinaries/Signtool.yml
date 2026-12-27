@@ -1,11 +1,11 @@
 ---
 Name: Signtool.exe
-Description: Microsoft-signed Authenticode signing and verification tool.
+Description: Microsoft-signed Authenticode signing and verification tool. Included in the Windows SDK.
 Author: Nguyen Khanh Son, Elena Ferrari, Carminati Barbara
 Created: 2026-12-24
 Commands:
   - Command: signtool sign /fd SHA256 /dlib "{PATH:.dll}" /dmdf "{PATH}" "{PATH}"
-    Description: Loads an arbitrary DLL into the Microsoft-signed `signtool` process via `/dlib`. The DLL's `DllMain` runs on load, before any signature check, giving code execution inside a trusted process. The `/dmdf` file and the target argument are arbitrary. Requires the Windows SDK.
+    Description: Loads an arbitrary DLL into the Microsoft-signed `signtool` process via `/dlib`. The `/dmdf` file and the target argument are arbitrary.
     Usecase: Execute arbitrary code inside a Microsoft-signed process (application whitelisting bypass).
     Category: Execute
     Privileges: User
