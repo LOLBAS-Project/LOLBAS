@@ -22,6 +22,15 @@ Commands:
     OperatingSystem: Windows 10, Windows 11
     Tags:
       - Execute: EXE
+  - Command: 'powershell.exe (File Explorer address bar: Win+E, Ctrl+L, paste, Enter)'
+    Description: Execute a command pasted into the File Explorer address bar. After opening Explorer (Win+E) and focusing the address bar (Ctrl+L), pasting a command such as powershell.exe and pressing Enter runs that command as a child of explorer.exe.
+    Usecase: ClickFix and FileFix lures trick users into pasting a command into the File Explorer address bar so it runs under explorer.exe, which can evade detections that look only for the Run dialog or for explorer.exe /root.
+    Category: Execute
+    Privileges: User
+    MitreID: T1204.004
+    OperatingSystem: Windows XP, Windows 7, Windows 8, Windows 8.1, Windows 10, Windows 11
+    Tags:
+      - Execute: Command
 Full_Path:
   - Path: C:\Windows\explorer.exe
   - Path: C:\Windows\SysWOW64\explorer.exe
@@ -30,12 +39,16 @@ Detection:
   - Sigma: https://github.com/SigmaHQ/sigma/blob/c04bef2fbbe8beff6c7620d5d7ea6872dbe7acba/rules/windows/process_creation/proc_creation_win_explorer_lolbin_execution.yml
   - Elastic: https://github.com/elastic/detection-rules/blob/f2bc0c685d83db7db395fc3dc4b9729759cd4329/rules/windows/initial_access_via_explorer_suspicious_child_parent_args.toml
   - IOC: Multiple instances of explorer.exe or explorer.exe using the /root command line is suspicious.
+  - IOC: Command interpreters such as powershell.exe spawned by explorer.exe without a /root command-line argument may indicate address-bar execution.
 Resources:
   - Link: https://twitter.com/CyberRaiju/status/1273597319322058752?s=20
   - Link: https://twitter.com/bohops/status/1276356245541335048
   - Link: https://twitter.com/bohops/status/986984122563391488
+  - Link: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
 Acknowledgement:
   - Person: Jai Minton
     Handle: '@CyberRaiju'
   - Person: Jimmy
     Handle: '@bohops'
+  - Person: Jonny Westfall
+  - Person: Alex Payne
