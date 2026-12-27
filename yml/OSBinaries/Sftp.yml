@@ -45,8 +45,8 @@ Full_Path:
 Detection:
   - IOC: sftp.exe executions with ProxyCommand on the command line
   - IOC: sftp.exe spawning ssh.exe with ProxyCommand on the command line
-  - IOC: sftp.exe process creation containing KnownHostsCommand in command line arguments (note that options loaded from an SSH config file via -F or the default %USERPROFILE%\.ssh\config do not appear on the sftp.exe command line).
-  - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication (KnownHostsCommand vector).
+  - IOC: sftp.exe process creation containing KnownHostsCommand in command line arguments
+  - IOC: sftp.exe spawning ssh.exe which in turn spawns a child process such as cmd.exe or powershell.exe during SSH key exchange prior to user authentication (KnownHostsCommand vector)
   - IOC: sftp.exe process creation containing -S in command line arguments
   - Sigma: https://github.com/SigmaHQ/sigma/pull/5414/files
 Resources:
