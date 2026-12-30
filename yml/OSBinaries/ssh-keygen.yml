@@ -13,6 +13,18 @@ Commands:
     OperatingSystem: Windows 10 1809+, Windows 11, Windows Server 2019, Windows Server 2022
     Tags:
       - Execute: DLL
+  - Command: |
+      ssh-keygen.exe -t ed25519 -N pass -f "$HOME\.ssh\encrypted-key"
+      $env:SSH_ASKPASS='calc.exe'; $env:SSH_ASKPASS_REQUIRE='force'
+      ssh-keygen.exe -y -f "$HOME\.ssh\encrypted-key"
+    Description: Executes the program named by the `SSH_ASKPASS` environment variable when `ssh-keygen.exe` needs a key passphrase and `SSH_ASKPASS_REQUIRE=force` is set. The prompt text is passed to the program as an argument and its standard output is used as the passphrase, here when printing the public key of an encrypted private key. The command line passed to `ssh-keygen.exe` contains no execution flag and is identical to normal use.
+    Usecase: Perform execution of a specified program without execution-related arguments on the `ssh-keygen.exe` command line, can be used as a defensive evasion.
+    Category: Execute
+    Privileges: User
+    MitreID: T1202
+    OperatingSystem: Windows 10 1809+, Windows 11, Windows Server 2019, Windows Server 2022
+    Tags:
+      - Execute: CMD
 Full_Path:
   - Path: C:\Windows\System32\OpenSSH\ssh-keygen.exe
 Code_Sample:
@@ -29,6 +41,9 @@ Code_Sample:
 Detection:
   - IOC: ssh-keygen.exe command line containing -D with a DLL path outside standard PKCS#11 module locations.
   - IOC: Unsigned DLL image loaded into ssh-keygen.exe from a user-writable path (Sysmon Event ID 7).
+  - IOC: ssh-keygen.exe spawning a child process such as calc.exe, cmd.exe or powershell.exe.
 Resources:
   - Link: https://man.openbsd.org/ssh-keygen.1
   - Link: https://github.com/PowerShell/Win32-OpenSSH
+Acknowledgement:
+  - Person: Gabriel Haab
