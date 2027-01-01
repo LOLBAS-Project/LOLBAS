@@ -1,0 +1,26 @@
+---
+Name: Main.cpl
+Description: Mouse Properties Control Panel item
+Author: Ahmed Ehsan
+Created: 2027-01-01
+Commands:
+  - Command: 'cd /d C:\test & rundll32.exe shell32.dll,Control_RunDLL main.cpl'
+    Description: When main.cpl is opened, its rundll32.exe host looks for MOUSE.DLL via the standard DLL search order - %windir%\system32, %windir%\system, %windir%, then the calling process's current working directory - and loads (memory-maps with PAGE_EXECUTE protection) whichever one it finds first. A DLL pre-planted as C:\test\MOUSE.DLL is loaded instead of the real one, with no user interaction required. Confirmed on both Windows 11 25H2 and Windows 11 26H2.
+    Usecase: Load and execute a pre-planted, arbitrarily-named DLL from a user-controlled working directory simply by opening main.cpl.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218.011
+    OperatingSystem: Windows 11 25H2, Windows 11 26H2
+    Tags:
+      - Execute: DLL
+Full_Path:
+  - Path: C:\Windows\System32\main.cpl
+Detection:
+  - IOC: rundll32.exe (hosting main.cpl) loading MOUSE.DLL from a path other than %windir%\system32
+  - IOC: CreateFile NAME NOT FOUND for MOUSE.DLL against %windir%\system32, %windir%\system, and %windir% in sequence, immediately followed by a successful CreateFile/CreateFileMapping against a non-standard path
+Resources:
+  - Link: https://github.com/LOLBAS-Project/LOLBAS/issues/275
+  - Link: https://thecontractor.io/blog/exploading/
+Acknowledgement:
+  - Person: yosignals
+    Handle: '@yosignals'
