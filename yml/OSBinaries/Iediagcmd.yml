@@ -13,14 +13,48 @@ Commands:
     OperatingSystem: Windows 10 1803, Windows 10 1703, Windows 10 22H1, Windows 10 22H2, Windows 11
     Tags:
       - Execute: EXE
+  - Command: 'cd /d C:\test & "C:\Program Files\Internet Explorer\iediagcmd.exe" /out:test.cab'
+    Description: While building its diagnostics cab, iediagcmd.exe spawns "ipconfig" /all by name instead of full path, so a binary planted as C:\test\ipconfig.exe in the calling process's working directory runs instead of the real one. Confirmed with Process Monitor on both Windows 11 25H2 and Windows 11 26H2.
+    Usecase: Execute a pre-planted binary from a user-controlled working directory via iediagcmd.exe's unqualified child process calls.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218
+    OperatingSystem: Windows 11 25H2, Windows 11 26H2
+    Tags:
+      - Execute: EXE
+  - Command: 'cd /d C:\test & "C:\Program Files\Internet Explorer\iediagcmd.exe" /out:test.cab'
+    Description: Same issue as above for "route" print - spawned by name, so a planted C:\test\route.exe runs instead of the real one.
+    Usecase: Execute a pre-planted binary from a user-controlled working directory via iediagcmd.exe's unqualified child process calls.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218
+    OperatingSystem: Windows 11 25H2, Windows 11 26H2
+    Tags:
+      - Execute: EXE
+  - Command: 'cd /d C:\test & "C:\Program Files\Internet Explorer\iediagcmd.exe" /out:test.cab'
+    Description: Same issue as above for "makecab.exe" /F `<directives file>` - spawned by name, so a planted C:\test\makecab.exe runs instead of the real one.
+    Usecase: Execute a pre-planted binary from a user-controlled working directory via iediagcmd.exe's unqualified child process calls.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218
+    OperatingSystem: Windows 11 25H2, Windows 11 26H2
+    Tags:
+      - Execute: EXE
 Full_Path:
   - Path: C:\Program Files\Internet Explorer\iediagcmd.exe
 Detection:
   - Sigma: https://github.com/manasmbellani/mycode_public/blob/master/sigma/rules/win_proc_creation_lolbin_iediagcmd.yml
   - IOC: Sysmon Event ID 1
   - IOC: Execution of process iediagcmd.exe with /out could be suspicious
+  - IOC: iediagcmd.exe spawning ipconfig.exe, route.exe or makecab.exe from a path other than %windir%\system32
 Resources:
   - Link: https://twitter.com/Hexacorn/status/1507516393859731456
+  - Link: https://github.com/LOLBAS-Project/LOLBAS/issues/275
+  - Link: https://thecontractor.io/blog/exploading/
 Acknowledgement:
   - Person: Adam
     Handle: '@hexacorn'
+  - Person: yosignals
+    Handle: '@yosignals'
+  - Person: Ahmed Ehsan
+    Handle: '@shellretriever'
