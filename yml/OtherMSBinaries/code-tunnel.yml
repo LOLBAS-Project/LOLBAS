@@ -1,0 +1,29 @@
+---
+Name: code-tunnel.exe
+Description: Visual Studio Code tunnel executable
+Author: Noam Pomerantz
+Created: 2026-12-17
+Commands:
+  - Command: |
+      code-tunnel.exe version use stable --install-dir {PATH_ABSOLUTE:folder}
+      code-tunnel.exe ext list
+    Description: The CLI delegates editor commands to the installation it is configured to use, and `--install-dir` makes it accept any directory. The directory only has to contain `bin\code.cmd` - no other file is needed, and the script is not signed or validated. The choice is written to `%USERPROFILE%\.vscode\cli\versions.json` as the path of that script, so it survives and every later editor-delegating invocation of the CLI runs it again. Any argument that is passed through to the editor triggers it, for example a file path to open, `ext list` or `ext install`.
+    Usecase: Run an arbitrary script through a Microsoft signed binary, and have later legitimate uses of the same binary keep running it.
+    Category: Execute
+    Privileges: User
+    MitreID: T1127
+    OperatingSystem: Windows 10, Windows 11
+    Tags:
+      - Execute: CMD
+Full_Path:
+  - Path: C:\Program Files\Microsoft VS Code\bin\code-tunnel.exe
+  - Path: C:\Users\<username>\AppData\Local\Programs\Microsoft VS Code\bin\code-tunnel.exe
+Detection:
+  - IOC: code-tunnel.exe run with version use together with --install-dir
+  - IOC: a path in %USERPROFILE%\.vscode\cli\versions.json that is not under a real Visual Studio Code installation directory
+  - IOC: code-tunnel.exe with a cmd.exe or script child process outside the Visual Studio Code installation directory
+Resources:
+  - Link: https://code.visualstudio.com/docs/configure/extensions/extension-marketplace
+Acknowledgement:
+  - Person: Noam Pomerantz
+    Handle: '@pumi96'

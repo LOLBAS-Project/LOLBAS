@@ -1,0 +1,26 @@
+---
+Name: Ngentask.exe
+Description: Microsoft .NET Framework Native Image Generator task host (Microsoft .NET Framework optimization service)
+Author: an0nud4y
+Created: 2026-12-23
+Commands:
+  - Command: ngentask.exe /RuntimeWide /Critical /CriticalTaskTimeLimit:0 /NGen:{PATH_ABSOLUTE:.exe}
+    Description: The undocumented `/NGen:` argument overrides the default `<framework directory>\ngen.exe` path and launches the supplied executable path as a child process with the fixed arguments `ExecuteQueuedItems 2 /LegacyServiceBehavior` (optionally `/Silent`). `/Critical` is only accepted with `/RuntimeWide`, and `/CriticalTaskTimeLimit:0` makes the task exit shortly after the child completes. The `/NGen:` value is taken literally and should not contain spaces.
+    Usecase: Execute an arbitrary executable via a trusted Microsoft-signed .NET Framework binary.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218
+    OperatingSystem: Windows 10, Windows 11
+    Tags:
+      - Execute: EXE
+Full_Path:
+  - Path: C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngentask.exe
+  - Path: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe
+Detection:
+  - IOC: ngentask.exe creates a child process whose image is outside the .NET Framework directory (the default child is ngen.exe in the same framework folder).
+  - IOC: ngentask.exe process command line contains `/NGen:` or `/CriticalTaskTimeLimit:`.
+Resources:
+  - Link: https://x.com/m4lici0u5/status/2135672178834292944
+Acknowledgement:
+  - Person: Udayveer Singh
+    Handle: '@an0nud4y'
