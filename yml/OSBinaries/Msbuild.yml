@@ -80,6 +80,8 @@ Resources:
   - Link: https://github.com/LOLBAS-Project/LOLBAS/issues/165
   - Link: https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-response-files
   - Link: https://www.daveaglick.com/posts/msbuild-loggers-and-logging-events
+  - Link: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+  - Link: https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
 Acknowledgement:
   - Person: Casey Smith
     Handle: '@subtee'
