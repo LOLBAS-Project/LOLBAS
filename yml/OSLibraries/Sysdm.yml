@@ -1,0 +1,26 @@
+---
+Name: Sysdm.cpl
+Description: System Properties Control Panel item
+Author: Ahmed Ehsan
+Created: 2027-01-01
+Commands:
+  - Command: 'cd /d C:\test & rundll32.exe shell32.dll,Control_RunDLL sysdm.cpl'
+    Description: When sysdm.cpl is opened, its rundll32.exe host checks the HKLM App Paths registry key for SystemPropertiesComputerName.exe, and when that key is absent, falls through to standard search order - checking the calling process's current working directory before %windir%\system32. A binary pre-planted as C:\test\SystemPropertiesComputerName.exe is executed automatically as the dialog initializes - no user interaction is required. Confirmed via Process Monitor on both Windows 11 25H2 and Windows 11 26H2 (RegOpenKey NAME NOT FOUND on the App Paths key, followed by a Process Create resolving to the planted path).
+    Usecase: Execute a pre-planted, arbitrarily-named binary from a user-controlled working directory simply by opening sysdm.cpl.
+    Category: Execute
+    Privileges: User
+    MitreID: T1218.011
+    OperatingSystem: Windows 11 25H2, Windows 11 26H2
+    Tags:
+      - Execute: EXE
+Full_Path:
+  - Path: C:\Windows\System32\sysdm.cpl
+Detection:
+  - IOC: rundll32.exe (hosting sysdm.cpl) spawning SystemPropertiesComputerName.exe from a path other than %windir%\system32
+  - IOC: RegOpenKey NAME NOT FOUND on HKLM\Software\Microsoft\Windows\CurrentVersion\App Paths\SystemPropertiesComputerName.exe immediately followed by a child process creation
+Resources:
+  - Link: https://github.com/LOLBAS-Project/LOLBAS/issues/275
+  - Link: https://thecontractor.io/blog/exploading/
+Acknowledgement:
+  - Person: yosignals
+    Handle: '@yosignals'
